@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>靜態封存 · 轉址中…</title>
+<link rel="stylesheet" href="/site.css">
+<script>
+/* GitHub Pages serves this file for any missing path. Discourse topic/category
+   URLs (/t/<slug>/<id>, /t/topic/<id>, /t/<id>, /c/<slug>/<id> …) are mapped to
+   this archive's flat files (t-<id>.html / c-<id>.html). This fixes both links
+   people shared externally (e.g. Facebook) and un-rewritten cross-links inside
+   archived posts. No redirect loop: a mapped-but-missing file lands back here,
+   but then the path no longer matches /t/ or /c/, so we show the notice. */
+(function () {
+  try {
+    var segs = location.pathname.split('/').filter(Boolean); // e.g. ["t","topic","781"]
+    if (segs.length >= 2 && (segs[0] === 't' || segs[0] === 'c')) {
+      var prefix = segs[0];
+      for (var i = 1; i < segs.length; i++) {
+        if (/^\d+$/.test(segs[i])) {           // first all-digit segment = topic/category id
+          location.replace('/' + prefix + '-' + segs[i] + '.html');
+          return;
+        }
+      }
+    }
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<div class="wrap" style="max-width:720px;margin:0 auto;padding:40px 20px;">
+  <h1 style="font-size:20px;">這一頁不在靜態封存範圍內</h1>
+  <p>原 <code>discuss.grants.g0v.tw</code> 討論區已於 2026 年靜態封存。你要找的網址可能是私人訊息、已刪除的內容，或封存當下不存在的頁面。</p>
+  <p style="margin-top:24px;"><a href="/">← 回封存首頁瀏覽看板與討論串</a></p>
+  <p style="color:#888;font-size:13px;margin-top:40px;">公開討論串的網址格式為 <code>/t-&lt;編號&gt;.html</code>，看板為 <code>/c-&lt;編號&gt;.html</code>。</p>
+</div>
+</body>
+</html>
